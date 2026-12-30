@@ -1,0 +1,2504 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مؤمن أيمن | أفلام وثائقية ومونتاج بالـ AI لمشاريع التخرج — عمّان</title>
+  <meta name="description" content="حوّل مشروع تخرجك لفيلم وثائقي سينمائي مدعوم بالذكاء الاصطناعي يخطف لجنة المناقشة. خدمة متخصصة لطلبة جامعات عمّان والأردن." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --bg-2: #0d0d11;
+      --card: rgba(20, 20, 26, 0.78);
+      --card-solid: #121217;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-gold: rgba(232, 174, 84, 0.36);
+      --gold: #e8ae54;
+      --gold-bright: #f7c979;
+      --gold-dim: rgba(232, 174, 84, 0.14);
+      --teal: #49c2b8;
+      --ink: #f5f2eb;
+      --muted: #9e9aa5;
+      --danger: #e4635c;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --max: 1180px;
+      --font-head: 'Cairo', system-ui, sans-serif;
+      --font-body: 'Tajawal', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle cinema film grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: min(100% - 36px, var(--max));
+      margin-inline: auto;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(.22,.61,.36,1), transform 0.65s cubic-bezier(.22,.61,.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Navbar */
+    .nav {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      z-index: 100;
+      background: rgba(7, 7, 9, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 70px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-head);
+      font-weight: 800;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 20px rgba(232,174,84,0.4);
+      flex-shrink: 0;
+    }
+    .brand-mark img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+    .brand-text span {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.15;
+    }
+    .brand-text small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      direction: ltr;
+      text-align: right;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.94rem;
+      transition: transform .2s ease, box-shadow .25s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #110c05;
+      box-shadow: 0 10px 30px rgba(232, 174, 84, 0.28);
+    }
+    .btn-gold:hover { box-shadow: 0 14px 36px rgba(232, 174, 84, 0.42); }
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+    }
+    .btn-ghost:hover { border-color: var(--border-gold); background: rgba(232,174,84,0.08); }
+    .btn-sm { padding: 9px 16px; font-size: 0.84rem; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 112px 0 72px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.42) contrast(1.08) saturate(1.05);
+      transform: scale(1.03);
+    }
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(232,174,84,0.16), transparent 46%),
+        radial-gradient(circle at 80% 70%, rgba(73,194,184,0.10), transparent 42%),
+        linear-gradient(270deg, rgba(7,7,9,0.94) 0%, rgba(7,7,9,0.72) 52%, rgba(7,7,9,0.45) 100%),
+        linear-gradient(180deg, rgba(7,7,9,0.4) 0%, rgba(7,7,9,0.0) 35%, rgba(7,7,9,1) 100%);
+    }
+    .hud-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: rgba(232,174,84,0.45);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hud-tl { top: 96px; left: 26px; border-top: 2px solid; border-left: 2px solid; }
+    .hud-tr { top: 96px; right: 26px; border-top: 2px solid; border-right: 2px solid; }
+    .hud-bl { bottom: 32px; left: 26px; border-bottom: 2px solid; border-left: 2px solid; }
+    .hud-br { bottom: 32px; right: 26px; border-bottom: 2px solid; border-right: 2px solid; }
+
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(232,174,84,0.1);
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff5252;
+      box-shadow: 0 0 12px #ff5252;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(2.15rem, 4.9vw, 3.85rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-lead {
+      font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+      color: #d6d2cb;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+    .hero-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .spec-item strong {
+      display: block;
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      color: var(--gold-bright);
+      line-height: 1.2;
+    }
+    .spec-item span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Hero cinema card */
+    .hero-card {
+      background: rgba(13, 13, 17, 0.82);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 24px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+    }
+    .card-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      direction: ltr;
+    }
+    .card-topbar .live {
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-preview {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .mini-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .mini-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(7,7,9,0.82);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .hero-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+    .check-list { list-style: none; display: grid; gap: 8px; margin-bottom: 18px; }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: #d6d2cb;
+    }
+    .check-list li::before {
+      content: "✦";
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Marquee */
+    .marquee-wrap {
+      border-block: 1px solid var(--border);
+      background: var(--bg-2);
+      padding: 18px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .marquee-label {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .marquee {
+      display: flex;
+      gap: 36px;
+      width: max-content;
+      animation: scrollX 32s linear infinite;
+    }
+    .marquee:hover { animation-play-state: paused; }
+    .uni-tag {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #c8c3ba;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .uni-tag::after {
+      content: "◆";
+      color: var(--gold);
+      font-size: 0.6rem;
+      opacity: 0.7;
+    }
+    @keyframes scrollX {
+      from { transform: translateX(0); }
+      to { transform: translateX(50%); }
+    }
+
+    /* Sections */
+    section { padding: 84px 0; position: relative; }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 14px;
+      direction: ltr;
+    }
+    .section-head h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .section-head p { color: var(--muted); font-size: 1.03rem; }
+
+    /* About Mo'men Founder Section */
+    .founder-wrap {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 44px;
+      align-items: center;
+      background: linear-gradient(145deg, rgba(22,20,18,0.92), rgba(10,11,15,0.96));
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 36px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+      position: relative;
+      overflow: hidden;
+    }
+    .founder-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -40% auto auto -20%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(232,174,84,0.16), transparent 65%);
+      pointer-events: none;
+    }
+    .founder-photo-box {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      border: 2px solid var(--border-gold);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+      background: #0a0a0d;
+    }
+    .founder-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+    .founder-photo-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 58%, rgba(7,7,9,0.92) 100%);
+      pointer-events: none;
+    }
+    .founder-badge {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .founder-badge strong { font-family: var(--font-head); font-size: 1.15rem; color: #fff; display: block; line-height: 1.2; }
+    .founder-badge span { font-size: 0.78rem; color: var(--gold-bright); font-weight: 700; }
+    .founder-dot-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      direction: ltr;
+      background: rgba(232,174,84,0.2);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .founder-copy h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .founder-copy p {
+      color: #d9d4cb;
+      font-size: 1.03rem;
+      margin-bottom: 14px;
+    }
+    .founder-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+    .f-stat {
+      background: rgba(7,7,9,0.62);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .f-stat strong { display: block; font-family: var(--font-head); font-size: 1.35rem; color: var(--gold-bright); line-height: 1.15; }
+    .f-stat span { font-size: 0.78rem; color: var(--muted); }
+    .hero-director-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(232,174,84,0.08);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .hero-director-strip img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .hero-director-strip strong { display: block; font-family: var(--font-head); font-size: 0.94rem; color: var(--ink); line-height: 1.2; }
+    .hero-director-strip span { font-size: 0.78rem; color: var(--gold-bright); }
+    @media (max-width: 980px) {
+      .founder-wrap { grid-template-columns: 1fr; padding: 24px; gap: 26px; }
+      .founder-photo-box { max-width: 380px; margin: 0 auto; width: 100%; }
+    }
+
+    /* Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .pillar:hover { transform: translateY(-5px); border-color: var(--border-gold); }
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+      direction: ltr;
+      text-align: right;
+    }
+    .pillar-icon {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .pillar h3 {
+      font-family: var(--font-head);
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+    .pillar p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Before/After Slider */
+    .compare-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .compare-box {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 16/9;
+      border: 1px solid var(--border-gold);
+      user-select: none;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+    }
+    .compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .compare-before {
+      filter: grayscale(0.88) brightness(0.75) contrast(0.82) blur(0.6px);
+      clip-path: inset(0 0 0 var(--split, 50%));
+    }
+    .compare-after {
+      filter: saturate(1.18) contrast(1.06);
+    }
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split, 50%);
+      width: 3px;
+      background: var(--gold-bright);
+      box-shadow: 0 0 20px rgba(232,174,84,0.8);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #0b0803;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 0 24px rgba(0,0,0,0.7);
+    }
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+      direction: ltr;
+    }
+    .compare-label {
+      position: absolute;
+      top: 16px;
+      z-index: 3;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+    .lbl-after { left: 16px; background: rgba(232,174,84,0.88); color: #110c05; }
+    .lbl-before { right: 16px; background: rgba(10,10,14,0.78); color: #ccc; border: 1px solid var(--border); }
+    .compare-caption {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 14px;
+    }
+
+    /* Major Selector */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all .2s ease;
+    }
+    .tab-btn:hover { color: var(--ink); border-color: var(--border-gold); }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #110c05;
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(232,174,84,0.28);
+    }
+    .major-panel {
+      background: linear-gradient(145deg, rgba(22,22,29,0.92), rgba(11,11,15,0.95));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .major-panel h3 {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: var(--gold-bright);
+    }
+    .major-panel p { color: #d5d1ca; margin-bottom: 18px; }
+    .major-meta {
+      background: rgba(7,7,9,0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .meta-row span { color: var(--muted); }
+    .meta-row strong { color: var(--ink); }
+
+    /* Showcase */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .case-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease;
+      cursor: pointer;
+    }
+    .case-card:hover { transform: translateY(-6px); border-color: var(--border-gold); }
+    .case-media {
+      position: relative;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+    }
+    .case-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .case-card:hover .case-media img { transform: scale(1.06); }
+    .case-cat {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(7,7,9,0.78);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .case-play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(7,7,9,0.22);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .case-cat.real-vid {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #110c05;
+      border-color: var(--gold-bright);
+      box-shadow: 0 4px 16px rgba(232,174,84,0.35);
+    }
+    .case-dur {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(7,7,9,0.82);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      direction: ltr;
+    }
+    .case-media img.portrait {
+      object-position: center 35%;
+    }
+    .case-play.always { opacity: 0.85; background: rgba(7,7,9,0.16); }
+    .case-card:hover .case-play.always { opacity: 1; background: rgba(7,7,9,0.32); }
+    .play-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #110c05;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .case-body { padding: 20px; }
+    .case-body h3 { font-family: var(--font-head); font-size: 1.12rem; margin-bottom: 6px; }
+    .case-body p { color: var(--muted); font-size: 0.89rem; margin-bottom: 12px; }
+    .case-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 0.73rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: #cbc7bf;
+    }
+    .note-box {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .price-card:hover { transform: translateY(-6px); }
+    .price-card.featured {
+      background: linear-gradient(160deg, rgba(46,35,17,0.65), rgba(14,14,19,0.95));
+      border-color: var(--gold);
+      box-shadow: 0 24px 60px rgba(232,174,84,0.16);
+      transform: scale(1.03);
+    }
+    .price-card.featured:hover { transform: scale(1.03) translateY(-6px); }
+    .pop-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #110c05;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .price-name {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .price-desc { color: var(--muted); font-size: 0.89rem; margin-bottom: 20px; }
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .price-amount strong {
+      font-family: var(--font-head);
+      font-size: 2.7rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+    .price-amount span { color: var(--muted); font-size: 0.95rem; font-weight: 700; }
+    .price-sub {
+      font-size: 0.8rem;
+      color: var(--teal);
+      margin-bottom: 22px;
+      min-height: 22px;
+    }
+    .price-card .check-list { flex: 1; margin-bottom: 24px; }
+
+    /* Group Split Calculator */
+    .calc-box {
+      margin-top: 34px;
+      background: linear-gradient(135deg, rgba(20,20,28,0.95), rgba(14,26,27,0.75));
+      border: 1px solid rgba(73,194,184,0.35);
+      border-radius: var(--radius);
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .calc-controls { display: grid; gap: 18px; }
+    .calc-row label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .pkg-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pkg-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .pkg-pill.active {
+      background: var(--teal);
+      color: #061413;
+      border-color: var(--teal);
+    }
+    .calc-result {
+      background: rgba(7,7,9,0.72);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    .calc-result small { color: var(--muted); font-size: 0.85rem; }
+    .calc-big {
+      font-family: var(--font-head);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1.15;
+      margin: 6px 0;
+    }
+    .calc-total { font-size: 0.86rem; color: #cbc7bf; margin-bottom: 16px; }
+
+    /* Courses Section */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+    .course-card {
+      background: linear-gradient(160deg, rgba(20,22,29,0.92), rgba(10,11,15,0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .course-card:hover { transform: translateY(-6px); border-color: var(--border-gold); }
+    .course-card.featured {
+      background: linear-gradient(160deg, rgba(16,44,44,0.68), rgba(12,13,18,0.96));
+      border-color: var(--teal);
+      box-shadow: 0 24px 60px rgba(73,194,184,0.14);
+      transform: scale(1.025);
+    }
+    .course-card.featured:hover { transform: scale(1.025) translateY(-6px); }
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      background: rgba(73,194,184,0.12);
+      border: 1px solid rgba(73,194,184,0.34);
+      padding: 4px 11px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 14px;
+      direction: ltr;
+    }
+    .course-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-head);
+      font-weight: 900;
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      background: rgba(232,174,84,0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+    }
+    .course-card.premiere .course-icon {
+      background: rgba(153,153,255,0.16);
+      border-color: rgba(153,153,255,0.45);
+      color: #b7b7ff;
+    }
+    .course-card.featured .course-icon {
+      background: rgba(73,194,184,0.18);
+      border-color: rgba(73,194,184,0.5);
+      color: var(--teal);
+    }
+    .course-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.24rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .course-card p.desc {
+      color: var(--muted);
+      font-size: 0.91rem;
+      margin-bottom: 18px;
+    }
+    .course-card .check-list { flex: 1; margin-bottom: 22px; }
+    .course-meta {
+      font-size: 0.8rem;
+      color: #d6d2cb;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bundle-bar {
+      margin-top: 28px;
+      background: linear-gradient(135deg, rgba(46,35,17,0.6), rgba(14,32,33,0.72));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+    .bundle-bar h3 { font-family: var(--font-head); font-size: 1.25rem; color: var(--gold-bright); margin-bottom: 4px; }
+    .bundle-bar p { color: #d5d1ca; font-size: 0.92rem; }
+    @media (max-width: 980px) {
+      .courses-grid { grid-template-columns: 1fr; }
+      .course-card.featured { transform: none; }
+      .course-card.featured:hover { transform: translateY(-6px); }
+    }
+
+    /* Sleek Vodafone Cash Payment Banner */
+    .vf-banner {
+      margin-top: 26px;
+      background:
+        radial-gradient(circle at 12% 50%, rgba(230,0,0,0.18), transparent 46%),
+        linear-gradient(135deg, rgba(24,14,16,0.95), rgba(12,12,17,0.96));
+      border: 1px solid rgba(230,0,0,0.42);
+      border-radius: var(--radius);
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.52);
+    }
+    .vf-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .vf-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff2a2a, #c40000);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-head);
+      font-weight: 900;
+      font-size: 1.5rem;
+      box-shadow: 0 0 26px rgba(230,0,0,0.45);
+      flex-shrink: 0;
+    }
+    .vf-head h3 { font-family: var(--font-head); font-size: 1.28rem; color: #fff; line-height: 1.2; }
+    .vf-head small { color: #ff8e8e; font-size: 0.84rem; font-weight: 700; display: block; }
+    .vf-banner p { color: #d8d3cb; font-size: 0.93rem; line-height: 1.65; }
+    .vf-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .vf-step {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #ebe6dd;
+    }
+    .vf-wallet-box {
+      background: rgba(7,7,10,0.82);
+      border: 1px solid rgba(230,0,0,0.38);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .vf-wallet-box small { display: block; color: var(--muted); font-size: 0.8rem; margin-bottom: 6px; }
+    .vf-num {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #fff;
+      direction: ltr;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .vf-copy-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff3333, #c40000);
+      color: #fff;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 26px rgba(230,0,0,0.32);
+      transition: transform .2s ease;
+    }
+    .vf-copy-btn:hover { transform: translateY(-2px); }
+    .vf-toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      background: #25d366;
+      color: #05200e;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all .25s ease;
+      z-index: 9999;
+    }
+    .vf-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 980px) { .vf-banner { grid-template-columns: 1fr; padding: 22px; } }
+
+    /* Trust / Guarantee */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .trust-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .trust-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.08rem;
+      margin: 10px 0 6px;
+    }
+    .trust-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 22px;
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: right;
+      gap: 12px;
+    }
+    .faq-q span.plus {
+      font-size: 1.3rem;
+      color: var(--gold);
+      transition: transform .25s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-q span.plus { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .32s ease;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .faq-a-inner { padding: 0 22px 20px; }
+
+    /* Final CTA */
+    .final-cta {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(232,174,84,0.22), transparent 58%),
+        linear-gradient(180deg, var(--bg-2), #050507);
+      border-top: 1px solid var(--border-gold);
+      text-align: center;
+      padding: 88px 0;
+    }
+    .final-cta h2 {
+      font-family: var(--font-head);
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .final-cta p {
+      color: #d2cec7;
+      max-width: 620px;
+      margin: 0 auto 28px;
+      font-size: 1.06rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 96px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25d366;
+      color: #06210f;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 13px 20px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.38);
+      transition: transform .2s ease;
+    }
+    .wa-float:hover { transform: scale(1.05); }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal.open { display: grid; }
+    .modal-inner {
+      width: min(100%, 840px);
+      background: var(--card-solid);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.75);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+    }
+    .modal-media {
+      background: #000;
+      display: grid;
+      place-items: center;
+    }
+    .modal-media img, .modal-media video {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+      background: #000;
+    }
+    .modal-media iframe {
+      width: 100%;
+      height: min(65vh, 520px);
+      border: 0;
+      display: block;
+      background: #000;
+    }
+    /* Drive Library */
+    .drive-section {
+      margin-top: 56px;
+      padding-top: 44px;
+      border-top: 1px solid var(--border);
+    }
+    .drive-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .drive-head h3 {
+      font-family: var(--font-head);
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 900;
+      margin-top: 8px;
+    }
+    .drive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .drive-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .drive-card:hover { transform: translateY(-4px); border-color: var(--border-gold); }
+    .drive-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .drive-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--gold-dim);
+      color: var(--gold-bright);
+    }
+    .drive-cat.anim { border-color: rgba(73,194,184,0.4); background: rgba(73,194,184,0.12); color: var(--teal); }
+    .drive-cat.corp { border-color: rgba(90,169,255,0.4); background: rgba(90,169,255,0.12); color: #8ec5ff; }
+    .drive-cat.isl { border-color: rgba(48,209,88,0.4); background: rgba(48,209,88,0.12); color: #7ae597; }
+    .drive-cat.song { border-color: rgba(255,140,180,0.4); background: rgba(255,140,180,0.12); color: #ffadc9; }
+    .drive-size {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      direction: ltr;
+    }
+    .drive-title {
+      font-family: var(--font-head);
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      min-height: 2.7em;
+    }
+    .drive-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .drive-actions .btn { flex: 1; padding: 8px 12px; font-size: 0.8rem; }
+    .drive-more { text-align: center; margin-top: 22px; }
+    @media (max-width: 980px) { .drive-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .drive-grid { grid-template-columns: 1fr; } }
+    .modal-content { padding: 24px; }
+    .modal-content h3 { font-family: var(--font-head); color: var(--gold-bright); margin-bottom: 6px; }
+    .modal-content p { color: #d5d1ca; font-size: 0.94rem; margin-bottom: 16px; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .major-panel, .calc-box { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+      .showcase-grid, .pricing-grid, .trust-grid { grid-template-columns: 1fr; }
+      .price-card.featured { transform: none; }
+      .price-card.featured:hover { transform: translateY(-6px); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+      .hud-corner { display: none; }
+      .major-panel, .calc-box { padding: 22px; }
+      .hero { padding-top: 96px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark"><img src="assets/momen_avatar.jpg" alt="مؤمن أيمن" /></div>
+        <div class="brand-text">
+          <span id="brandName">مؤمن أيمن</span>
+          <small>DOCU × AI STUDIO</small>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#about">من أنا؟</a>
+        <a href="#why">ليش إحنا؟</a>
+        <a href="#majors">حسب تخصصك</a>
+        <a href="#showcase">نماذج الشغل</a>
+        <a href="#pricing">الباقات والأسعار</a>
+        <a href="#courses">الكورسات</a>
+      </div>
+      <a id="navWa" href="#" target="_blank" class="btn btn-gold btn-sm">احجز مشروعك الآن</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="top" class="hero">
+    <div class="hero-bg">
+      <img src="assets/hero_studio.jpg" alt="أستوديو مونتاج وأفلام وثائقية بالذكاء الاصطناعي" />
+    </div>
+    <div class="hud-corner hud-tl"></div>
+    <div class="hud-corner hud-tr"></div>
+    <div class="hud-corner hud-bl"></div>
+    <div class="hud-corner hud-br"></div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="season-pill">
+          <span class="rec-dot"></span>
+          <span>موسم مناقشات جامعات عمّان • متاح 4 مشاريع فقط هذا الأسبوع</span>
+        </div>
+        <h1>
+          مشروع تخرجك تعبت عليه سنين...<br />
+          <span class="accent">لا تخليه ينعرض بفيديو عادي!</span>
+        </h1>
+        <p class="hero-lead">
+          أنا <strong id="heroName">مؤمن أيمن</strong> — مونتير ومصمم متخصص في دمج <strong>الذكاء الاصطناعي (AI)</strong> مع <strong>الأفلام الوثائقية السينمائية</strong> عشان تدخل لجنة المناقشة في جامعات عمّان بفيديو يخلي الدكاترة يعطوك العلامة اللي بتستاهلها من أول دقيقة.
+        </p>
+        <div class="hero-actions">
+          <a id="heroWa" href="#" target="_blank" class="btn btn-gold">
+            <span>💬</span> احجز استشارة مجانية لفكرة مشروعك
+          </a>
+          <a href="#pricing" class="btn btn-ghost">شوف الباقات بالدينار الأردني</a>
+        </div>
+        <div class="hero-specs">
+          <div class="spec-item">
+            <strong>+45 فيديو</strong>
+            <span>أعمال حقيقية بالـ AI والمونتاج</span>
+          </div>
+          <div class="spec-item">
+            <strong>48–72 ساعة</strong>
+            <span>تسليم سريع قبل المناقشة</span>
+          </div>
+          <div class="spec-item">
+            <strong>من 24 د.أ</strong>
+            <span>للطالب الواحد (باقة AI لجروب 4)</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-card reveal">
+        <div class="card-topbar">
+          <span class="live">● READY FOR AMMAN</span>
+          <span>4K • 24FPS • AI</span>
+        </div>
+        <div class="mini-preview">
+          <img src="assets/case_doc.jpg" alt="معاينة فيلم وثائقي" />
+          <span class="mini-badge">أسلوب نتفلكس الوثائقي</span>
+        </div>
+        <div class="hero-director-strip">
+          <img src="assets/momen_avatar.jpg" alt="مؤمن أيمن" />
+          <div>
+            <strong>مؤمن أيمن — دي صورتي</strong>
+            <span>بتتعامل مع المونتير والمخرج مباشرة</span>
+          </div>
+        </div>
+        <h3>شو بتستلم بالضبط؟</h3>
+        <ul class="check-list">
+          <li>قصة وسيناريو يبهر لجنة المناقشة ويختصر تعب مشروعك</li>
+          <li>مشاهد مولّدة بالذكاء الاصطناعي لتصوّر الأفكار الصعبة أو المستقبلية</li>
+          <li>تصحيح ألوان سينمائي + مكساج صوت + موسيقى بدون حقوق</li>
+          <li>نسخة 4K لشاشة القاعة + ريلز 60 ثانية مجاناً لبورتفوليوك</li>
+        </ul>
+        <a id="cardWa" href="#" target="_blank" class="btn btn-gold" style="width:100%;">
+          ابعتلي تفاصيل مشروعك على واتساب
+        </a>
+      </aside>
+    </div>
+  </header>
+
+  <!-- Universities Ticker -->
+  <div class="marquee-wrap">
+    <div class="marquee-label">نخدم طلبة ومشاريع التخرج في جميع جامعات عمّان والأردن</div>
+    <div class="marquee">
+      <span class="uni-tag">الجامعة الأردنية (UJ)</span>
+      <span class="uni-tag">جامعة العلوم التطبيقية (ASU)</span>
+      <span class="uni-tag">جامعة البترا (UOP)</span>
+      <span class="uni-tag">جامعة عمان الأهلية (AAU)</span>
+      <span class="uni-tag">جامعة الأميرة سمية (PSUT)</span>
+      <span class="uni-tag">جامعة الزيتونة الأردنية</span>
+      <span class="uni-tag">جامعة الإسراء</span>
+      <span class="uni-tag">الجامعة الألمانية الأردنية (GJU)</span>
+      <span class="uni-tag">الجامعة العربية المفتوحة</span>
+      <span class="uni-tag">جامعة فيلادلفيا</span>
+      <span class="uni-tag">جامعة الشرق الأوسط (MEU)</span>
+      <span class="uni-tag">جامعة عمان العربية</span>
+      <!-- duplicated for seamless loop -->
+      <span class="uni-tag">الجامعة الأردنية (UJ)</span>
+      <span class="uni-tag">جامعة العلوم التطبيقية (ASU)</span>
+      <span class="uni-tag">جامعة البترا (UOP)</span>
+      <span class="uni-tag">جامعة عمان الأهلية (AAU)</span>
+      <span class="uni-tag">جامعة الأميرة سمية (PSUT)</span>
+      <span class="uni-tag">جامعة الزيتونة الأردنية</span>
+      <span class="uni-tag">جامعة الإسراء</span>
+      <span class="uni-tag">الجامعة الألمانية الأردنية (GJU)</span>
+      <span class="uni-tag">الجامعة العربية المفتوحة</span>
+      <span class="uni-tag">جامعة فيلادلفيا</span>
+      <span class="uni-tag">جامعة الشرق الأوسط (MEU)</span>
+      <span class="uni-tag">جامعة عمان العربية</span>
+    </div>
+  </div>
+
+  <!-- About Mo'men Ayman -->
+  <section id="about" style="padding-bottom: 30px;">
+    <div class="container">
+      <div class="founder-wrap reveal">
+        <div class="founder-photo-box">
+          <img src="assets/momen_portrait.jpg" alt="مؤمن أيمن — مونتير ومصمم ومخرج أفلام وثائقية بالذكاء الاصطناعي" />
+          <div class="founder-badge">
+            <div>
+              <strong>مؤمن أيمن</strong>
+              <span>مونتير • ديزاينر • مخرج AI</span>
+            </div>
+            <span class="founder-dot-tag">DIRECTOR</span>
+          </div>
+        </div>
+        <div class="founder-copy">
+          <span class="eyebrow">MEET THE CREATOR</span>
+          <h2>أهلاً بيك... أنا <span style="color:var(--gold-bright);">مؤمن أيمن</span> ودي صورتي!</h2>
+          <p>
+            عشان تكون عارف بالظبط بتتعامل مع مين — أنا مش صفحة مجهولة ولا وسيط بيسلّم شغلك لحد تاني. أنا <strong>مؤمن أيمن</strong>، مونتير ومصمم متخصص في دمج <strong>الذكاء الاصطناعي (AI)</strong> مع <strong>المونتاج والأفلام الوثائقية</strong>.
+          </p>
+          <p>
+            بشتغل بنفسي على كل مشروع تخرج أو كورس تدريبي من أول الفكرة والسيناريو لحد آخر فريم ونسخة <strong>4K</strong> — وهدفي إنك تدخل لجنة المناقشة في جامعات عمّان وأنت واثق 100% إن شغلك هيخطف القاعة!
+          </p>
+          <div class="founder-stats">
+            <div class="f-stat"><strong>+45</strong><span>فيديو حقيقي بالـ AI</span></div>
+            <div class="f-stat"><strong>3 كورسات</strong><span>بريمير + AI + دمج</span></div>
+            <div class="f-stat"><strong>مباشرة</strong><span>تواصل شخصي معي</span></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="#courses" class="btn btn-ghost">شوف كورساتي</a>
+            <a id="aboutWa" href="#" target="_blank" class="btn btn-gold">💬 كلّمني مباشرة — مؤمن أيمن</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section id="why">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">WHY DOCUMENTARY × AI</span>
+        <h2>لجنة المناقشة شافت 30 باوربوينت ممل...<br />خليك أنت المشروع اللي ما بينتسى!</h2>
+        <p>مش بنجمع لك لقطات على أغنية عشوائية. إحنا بنبني لك <strong>فيلم وثائقي متكامل</strong> يخلي تعبك الأكاديمي يظهر كأنه إنتاج منصة عالمية.</p>
+      </div>
+      <div class="pillars-grid">
+        <article class="pillar reveal">
+          <span class="pillar-num">01 / STORY</span>
+          <span class="pillar-icon">🎬</span>
+          <h3>سرد وثائقي يشد الدكاترة</h3>
+          <p>بنحول بحثك وأرقامك لقصة إنسانية واضحة لها بداية، مشكلة، وحل — حتى الدكتور يسمعك وهو مستمتع ومقتنع.</p>
+        </article>
+        <article class="pillar reveal">
+          <span class="pillar-num">02 / AI MAGIC</span>
+          <span class="pillar-icon">🤖</span>
+          <h3>لقطات AI مستحيلة بالتصوير</h3>
+          <p>عندك فكرة مستقبلية، نموذج معماري، أو تجربة علمية صعب تصويرها؟ بنولدها لك بالـ AI بجودة سينمائية تبهر القاعة.</p>
+        </article>
+        <article class="pillar reveal">
+          <span class="pillar-num">03 / CINEMA</span>
+          <span class="pillar-icon">🎛️</span>
+          <h3>تصحيح ألوان وصوت احترافي</h3>
+          <p>Color Grading سينمائي، تنقية صوت، مؤثرات صوتية (SFX)، وموسيقى متناغمة تحط مشروعك في ليفل مختلف تماماً.</p>
+        </article>
+        <article class="pillar reveal">
+          <span class="pillar-num">04 / RESCUE</span>
+          <span class="pillar-icon">⚡</span>
+          <h3>إنقاذ سريع قبل المناقشة</h3>
+          <p>مناقشتك قربت والدكتور طلب تعديل جديد؟ بنشتغل معك بسرعة 48–72 ساعة وتعديلات فورية لحد ما تدخل القاعة مطمئن.</p>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive Before/After -->
+  <section style="padding-top: 20px;">
+    <div class="container compare-wrap reveal">
+      <div class="section-head" style="margin-bottom: 28px;">
+        <span class="eyebrow">VISUAL TRANSFORMATION</span>
+        <h2>اسحب وشوف الفرق بين العرض العادي... والإخراج السينمائي</h2>
+      </div>
+      <div class="compare-box" id="compareBox" style="--split:50%;">
+        <img src="assets/case_arch.jpg" alt="بعد المونتاج بالذكاء الاصطناعي" class="compare-img compare-after" />
+        <img src="assets/case_arch.jpg" alt="قبل المونتاج" class="compare-img compare-before" />
+        <span class="compare-label lbl-after">بعد: Color Grading + AI</span>
+        <span class="compare-label lbl-before">قبل: لقطة خام / سلايدات</span>
+        <div class="compare-handle" id="compareHandle">
+          <div class="compare-knob">↔</div>
+        </div>
+        <input id="compareRange" class="compare-range" type="range" min="8" max="92" value="50" aria-label="قارن قبل وبعد" />
+      </div>
+      <p class="compare-caption">اسحب الشريط يمين وشمال — نفس اللقطة بعد معالجة الإضاءة واللون والتفاصيل السينمائية.</p>
+    </div>
+  </section>
+
+  <!-- Major Selector -->
+  <section id="majors">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">TAILORED BY FACULTY</span>
+        <h2>شو تخصصك؟ شوف كيف رح نخدم مشروع تخرجك</h2>
+        <p>كل كلية إلها أسلوبها ومتطلبات لجنتها — اختر تخصصك وشوف الحل المصمّم لك خصيصاً.</p>
+      </div>
+      <div class="tabs" id="majorTabs"></div>
+      <div class="major-panel reveal" id="majorPanel"></div>
+    </div>
+  </section>
+
+  <!-- Showcase -->
+  <section id="showcase">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">REAL WORK &amp; CONCEPT SHOWCASE</span>
+        <h2>شاهد شغلنا الحقيقي بنفسك — اضغط وشغّل الفيديو!</h2>
+        <p>فيديوهات حقيقية من أعمالنا في دمج الذكاء الاصطناعي والمونتاج السينمائي + تصوّرات إخراجية مصممة لجامعات عمّان.</p>
+      </div>
+      <div class="filter-row" id="caseFilters">
+        <button class="tab-btn active" data-filter="all">الكل (6)</button>
+        <button class="tab-btn" data-filter="real">▶ أعمال فيديو حقيقية</button>
+        <button class="tab-btn" data-filter="arch">عمارة وتصميم</button>
+        <button class="tab-btn" data-filter="media">إعلام ووثائقي</button>
+        <button class="tab-btn" data-filter="tech">هندسة وIT وAI</button>
+      </div>
+      <div class="showcase-grid" id="showcaseGrid"></div>
+      <p class="note-box">
+        * الفيديوهات الموسومة بـ <strong>«▶ فيديو حقيقي»</strong> تشتغل مباشرة داخل الصفحة بدون إنترنت عالي أو تحميل إضافي.
+      </p>
+
+      <!-- Full Google Drive Portfolio Library (45 real videos) -->
+      <div class="drive-section reveal" id="drive-library">
+        <div class="drive-head">
+          <div>
+            <span class="eyebrow">GOOGLE DRIVE • 45 REAL AI VIDEOS</span>
+            <h3>مكتبة أعمالنا الكاملة بالذكاء الاصطناعي (45 فيديو حقيقي)</h3>
+            <p class="muted" style="font-size:0.94rem;">اختر القسم وشغّل أي فيديو مباشرة داخل الصفحة — من إعلانات كبرى الشركات والأنيميشن لحد الأكاديميات.</p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1BUfkXQwfQb8GrvnY8XGPbpHw6Jvu4bLC?usp=sharing" target="_blank" class="btn btn-gold btn-sm">
+            📂 افتح مجلد Drive الكامل
+          </a>
+        </div>
+        <div class="filter-row" id="driveFilters" style="justify-content:flex-start;"></div>
+        <div class="drive-grid" id="driveGrid"></div>
+        <div class="drive-more">
+          <button class="btn btn-ghost" id="driveToggleMore">عرض باقي الفيديوهات</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">TRANSPARENT JOD PRICING</span>
+        <h2>باقات مدروسة لميزانية طالب الجامعة في عمّان</h2>
+        <p>أسعار واضحة بالدينار الأردني — بدون مفاجآت، وبنظام دفعتين آمن (50% للبدء و50% بعد ما تشوف النسخة التجريبية).</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div class="price-name">باقة العرض السريع</div>
+          <div class="price-desc">ممتازة لو عندك مواد خام وجاهز تطلع بفيديو نظيف واحترافي بسرعة.</div>
+          <div class="price-amount"><strong>45</strong><span>د.أ</span></div>
+          <div class="price-sub">تقريباً 15 د.أ لو أنتم 3 طلاب</div>
+          <ul class="check-list">
+            <li>فيديو نهائي مدته 2 – 3 دقائق بدقة Full HD</li>
+            <li>قص احترافي + ترتيب القصة + انتقالات ناعمة</li>
+            <li>نصوص وعناوين عربية/إنجليزية مرتبة</li>
+            <li>تنقية الصوت + موسيقى خلفية بدون حقوق</li>
+            <li>جولتين تعديل + تسليم خلال 72 ساعة</li>
+          </ul>
+          <a href="#" class="btn btn-ghost pkg-wa" data-pkg="باقة العرض السريع (45 د.أ)">اختَر هذه الباقة</a>
+        </div>
+
+        <div class="price-card featured reveal">
+          <span class="pop-badge">🔥 الأكثر طلباً في عمّان</span>
+          <div class="price-name">الباقة الوثائقية بالـ AI</div>
+          <div class="price-desc">الأقوى لإبهار لجنة المناقشة والحصول على علامة التميّز + بورتفوليو للتوظيف.</div>
+          <div class="price-amount"><strong>95</strong><span>د.أ</span></div>
+          <div class="price-sub">تقريباً 24 د.أ للطالب الواحد (جروب 4)</div>
+          <ul class="check-list">
+            <li>فيلم وثائقي 3 – 5 دقائق بدقة <strong>4K Cinema</strong></li>
+            <li>بناء سيناريو وسرد قصصي يخطف اللجنة</li>
+            <li><strong>توليد مشاهد AI سينمائية مخصصة</strong> لفكرتك</li>
+            <li>Color Grading سينمائي + مكساج صوت احترافي</li>
+            <li>موشن جرافيك للبيانات والإحصائيات والأرقام</li>
+            <li><strong>هدية مجانية:</strong> ريلز 60 ثانية لإنستغرام وLinkedIn</li>
+            <li>تعديلات مفتوحة لحد يوم المناقشة</li>
+          </ul>
+          <a href="#" class="btn btn-gold pkg-wa" data-pkg="الباقة الوثائقية بالـ AI (95 د.أ)">احجز الباقة الوثائقية الآن</a>
+        </div>
+
+        <div class="price-card reveal">
+          <div class="price-name">باقة الفيلم المتكامل (للجروبات)</div>
+          <div class="price-desc">مصممة لمشاريع التخرج الكبيرة، الكليات الإعلامية، والفرق من 3–6 طلاب.</div>
+          <div class="price-amount"><strong>165</strong><span>د.أ</span></div>
+          <div class="price-sub">تقريباً 41 د.أ للطالب الواحد (جروب 4)</div>
+          <ul class="check-list">
+            <li>فيلم وثائقي متكامل 5 – 8 دقائق بدقة 4K</li>
+            <li>تصميم هوية بصرية كاملة للفيديو + Intro/Outro</li>
+            <li>مشاهد AI + مؤثرات VFX متقدمة وموشن جرافيك شامل</li>
+            <li>تعليق صوتي احترافي (Voice Over) جاهز</li>
+            <li>2 ريلز للتسويق للمشروع بعد التخرج</li>
+            <li>أولوية قصوى بالتنفيذ والتسليم (خيار 48 ساعة)</li>
+            <li>دعم وتعديل طارئ حتى صباح يوم المناقشة</li>
+          </ul>
+          <a href="#" class="btn btn-ghost pkg-wa" data-pkg="باقة الفيلم المتكامل (165 د.أ)">اختَر باقة الجروب</a>
+        </div>
+      </div>
+
+      <!-- Group Split Calculator -->
+      <div class="calc-box reveal">
+        <div class="calc-controls">
+          <div>
+            <h3 style="font-family:var(--font-head); font-size:1.35rem; margin-bottom:4px;">👥 إنتو جروب؟ احسب حصة كل طالب بثانية!</h3>
+            <p style="color:var(--muted); font-size:0.9rem;">الباقات بتطلع أرخص من وجبة غدا لما تتقسم على أعضاء المشروع.</p>
+          </div>
+          <div class="calc-row">
+            <label><span>اختر الباقة:</span></label>
+            <div class="pkg-pills" id="calcPkgs">
+              <button class="pkg-pill" data-price="45" data-name="العرض السريع">السريع (45 د.أ)</button>
+              <button class="pkg-pill active" data-price="95" data-name="الوثائقية بالـ AI">الوثائقية AI (95 د.أ)</button>
+              <button class="pkg-pill" data-price="165" data-name="الفيلم المتكامل">المتكامل (165 د.أ)</button>
+            </div>
+          </div>
+          <div class="calc-row">
+            <label>
+              <span>عدد طلاب المشروع:</span>
+              <span id="groupCountLabel" style="color:var(--gold-bright);">4 طلاب</span>
+            </label>
+            <input id="groupRange" type="range" min="1" max="6" value="4" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <small>حصة الطالب الواحد فقط</small>
+          <div class="calc-big" id="perStudent">24 د.أ</div>
+          <div class="calc-total" id="calcSummary">باقة الوثائقية بالـ AI — إجمالي 95 د.أ ÷ 4 طلاب</div>
+          <a id="calcWa" href="#" target="_blank" class="btn btn-gold" style="width:100%;">
+            احجز بهذا العرض على واتساب
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Trust / Payment -->
+  <section style="padding-top: 10px;">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-card reveal">
+          <span style="font-size:1.6rem;">🛡️</span>
+          <h3>ضمان 50% / 50%</h3>
+          <p>بتبدأ بعربون 50% فقط. بتشوف النسخة الكاملة بعلامة مائية، وما بتكمل الباقي غير لما تكون راضي 100% عن كل ثانية.</p>
+        </div>
+        <div class="trust-card reveal">
+          <span style="font-size:1.6rem;">💳</span>
+          <h3>دفع فوري عبر فودافون كاش مصر</h3>
+          <p>الدفع الرئيسي عبر <strong>فودافون كاش — مصر</strong> (أو بالتنسيق السهل من الأردن عبر واتساب قبل التحويل لضمان راحتك 100%).</p>
+        </div>
+        <div class="trust-card reveal">
+          <span style="font-size:1.6rem;">🤝</span>
+          <h3>خصم 15% لأول مشروع + رفيقك</h3>
+          <p>إذا عرفتني على جروب تاني من نفس دفعتك أو كليتك في عمّان، بتاخد خصم فوري أو كاش باك على مشروعك!</p>
+        </div>
+      </div>
+
+
+      <!-- Sleek Vodafone Cash Egypt Card -->
+      <div class="vf-banner reveal" id="payment">
+        <div>
+          <div class="vf-head">
+            <div class="vf-logo">V</div>
+            <div>
+              <h3>الدفع الرسمي عبر فودافون كاش — مصر</h3>
+              <small>Vodafone Cash Egypt • سريع وآمن وفوري</small>
+            </div>
+          </div>
+          <p>
+            يمكنك الدفع مباشرة عن طريق محفظة <strong>فودافون كاش مصر</strong> — ولطلبة عمّان والأردن، تقدر تحوّل بسهولة من خلال أي قريب/صديق في مصر أو بالتنسيق المباشر معي على واتساب للطريقة الأنسب لك.
+          </p>
+          <div class="vf-steps">
+            <span class="vf-step">1️⃣ تأكيد التفاصيل على واتساب</span>
+            <span class="vf-step">2️⃣ 50% عربون فودافون كاش</span>
+            <span class="vf-step">3️⃣ 50% بعد المعاينة والرضا 100%</span>
+          </div>
+        </div>
+        <div class="vf-wallet-box">
+          <small>رقم محفظة فودافون كاش (مصر)</small>
+          <span class="vf-num" id="vfNumber">0100 777 8660</span>
+          <button type="button" class="vf-copy-btn" id="vfCopyBtn">📋 نسخ رقم فودافون كاش</button>
+          <small style="margin-top:10px; margin-bottom:0;">⚠️ أرسل لقطة شاشة التحويل على واتساب لتأكيد الحجز فوراً</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">COURSES &amp; WORKSHOPS • LIVE ONLINE</span>
+        <h2>حابب تتعلّم تعمل الشغل ده بنفسك؟<br />كورسات عملية أونلاين من الصفر للاحتراف</h2>
+        <p>مش كلام نظري — بتتدرّب معي عملياً على مشاريع حقيقية زي اللي شفتها في الموقع، عشان تعمل مشروع تخرجك بيدك أو تبدأ شغل فريلانس فوراً.</p>
+      </div>
+
+      <div class="courses-grid">
+        <!-- Course 1: Adobe Premiere Pro -->
+        <article class="course-card premiere reveal">
+          <span class="course-tag">ADOBE PREMIERE PRO</span>
+          <div class="course-icon">Pr</div>
+          <h3>كورس المونتاج الاحترافي ببرنامج Adobe Premiere</h3>
+          <p class="desc">تعلّم أساسيات واحتراف المونتاج السينمائي من الصفر لحد ما تسلّم فيديوهات وإعلانات وأفلام وثائقية بجودة السوق.</p>
+          <ul class="check-list">
+            <li>إتقان واجهة البرنامج والقص الإيقاعي والسرد البصري (Storytelling)</li>
+            <li>تصحيح الألوان السينمائي (Color Correction &amp; Grading)</li>
+            <li>هندسة الصوت، التنقية، المؤثرات الصوتية (SFX) والمزيكا</li>
+            <li>الترانزيشنز النظيفة، النصوص الاحترافية، وتصدير 4K بأفضل جودة</li>
+          </ul>
+          <div class="course-meta">
+            <span>🎓 عملي 100% + مشاريع</span>
+            <span>💻 أونلاين مباشر</span>
+          </div>
+          <a href="#" class="btn btn-ghost course-wa" data-course="كورس المونتاج ببرنامج Adobe Premiere Pro">احجز أو اسأل عن التفاصيل</a>
+        </article>
+
+        <!-- Course 2: AI × Editing Hybrid (Featured) -->
+        <article class="course-card featured reveal">
+          <span class="pop-badge" style="background:linear-gradient(135deg,#7ef0e4,#49c2b8);">🔥 الأكثر طلباً</span>
+          <span class="course-tag">AI × VIDEO EDITING</span>
+          <div class="course-icon">⚡</div>
+          <h3>كورس دمج الذكاء الاصطناعي (AI) مع المونتاج</h3>
+          <p class="desc">السر اللي بيخلّي فيديوهاتنا بمستوى إعلانات الشركات ونتفلكس — تعلّم إزاي تدمج لقطات AI جوه التايملاين باحتراف.</p>
+          <ul class="check-list">
+            <li>بناء فكرة وسيناريو فيلم أو إعلان كامل بمساعدة الذكاء الاصطناعي</li>
+            <li>توليد مشاهد ولقطات سينمائية متماسكة ودمجها مع التصوير الحقيقي</li>
+            <li>تحريك الصور الثابتة واللقطات المعمارية والمنتجات بحركة كاميرا واقعية</li>
+            <li>التعليق الصوتي بالـ AI + المؤثرات البصرية + تسريع شغلك 5 أضعاف</li>
+          </ul>
+          <div class="course-meta">
+            <span>🚀 جاهز للفريلانس والمشاريع</span>
+            <span>👥 فردي / جروبات</span>
+          </div>
+          <a href="#" class="btn btn-gold course-wa" data-course="كورس دمج الذكاء الاصطناعي (AI) مع المونتاج">احجز مكانك في الكورس الآن</a>
+        </article>
+
+        <!-- Course 3: AI Course -->
+        <article class="course-card reveal">
+          <span class="course-tag">GENERATIVE AI</span>
+          <div class="course-icon">AI</div>
+          <h3>كورس الذكاء الاصطناعي (AI) الشامل</h3>
+          <p class="desc">أتقن أقوى أدوات الذكاء الاصطناعي الحديثة لتوليد الصور، الفيديو، الصوت، المحتوى، والأتمتة عشان تسبق السوق بخطوات.</p>
+          <ul class="check-list">
+            <li>كتابة أوامر احترافية (Prompt Engineering) تطلّعلك نتائج مبهرة</li>
+            <li>توليد صور وبوسترات وتصاميم منتجات بمستوى الاستوديوهات</li>
+            <li>توليد فيديوهات ومشاهد أنيميشن وإعلانات كاملة بالـ AI</li>
+            <li>استخدام الـ AI في مشاريع التخرج، التسويق، وبناء دخل إضافي</li>
+          </ul>
+          <div class="course-meta">
+            <span>🎯 مناسب لكل التخصصات</span>
+            <span>💻 أونلاين مباشر</span>
+          </div>
+          <a href="#" class="btn btn-ghost course-wa" data-course="كورس الذكاء الاصطناعي (AI) الشامل">احجز أو اسأل عن التفاصيل</a>
+        </article>
+      </div>
+
+      <div class="bundle-bar reveal">
+        <div>
+          <h3>🏆 المسار الشامل: بريمير + AI + دمج الـ AI مع المونتاج</h3>
+          <p>تعلّم الثلاث كورسات مع بعض بخطة متدرجة وتطبيق على مشروع كامل ليك — مع <strong>خصم خاص لطلبة الجامعات والجروبات!</strong></p>
+        </div>
+        <a href="#" class="btn btn-gold course-wa" data-course="باقة الكورسات الشاملة (Adobe Premiere + AI + دمج AI مع المونتاج)">اسأل عن خصم المسار الشامل</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>الأسئلة اللي بتخطر ببالك قبل ما تحجز</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="container reveal">
+      <span class="eyebrow">LAST CALL • AMMAN SEASON</span>
+      <h2>جاهز تدخل المناقشة وأنت واثق 100%؟</h2>
+      <p>ابعتلي بس <strong>اسم جامعتك + تخصصك + موعد المناقشة</strong> على واتساب، وببعتلك فوراً فكرة مبدئية مجانية لكيف نحول مشروعك لفيلم وثائقي يخطف العلامة الكاملة.</p>
+      <a id="finalWa" href="#" target="_blank" class="btn btn-gold" style="padding:15px 34px; font-size:1.05rem;">
+        💬 ابعتلي فكرة مشروعك الآن على واتساب
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 <span id="footerName">مؤمن أيمن</span> — مونتاج، تصميم، وإخراج أفلام وثائقية بالذكاء الاصطناعي لطلبة جامعات عمّان والأردن.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a id="floatWa" href="#" target="_blank" class="wa-float">
+    <span>💬</span> احجز على واتساب
+  </a>
+  <div class="vf-toast" id="vfToast">تم نسخ رقم فودافون كاش بنجاح! ✅</div>
+
+  <!-- Showcase Modal -->
+  <div class="modal" id="caseModal" role="dialog" aria-modal="true">
+    <div class="modal-inner">
+      <button class="modal-close" id="modalClose" aria-label="إغلاق">×</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;">
+          <div class="case-tags" id="modalTags"></div>
+          <a id="modalWa" href="#" target="_blank" class="btn btn-gold btn-sm">أبي نفس الأسلوب لمشروعي</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // ⚙️ عدّل بياناتك هنا فقط — بيتحدث الموقع كله تلقائياً!
+    // =========================================================
+    const CONFIG = {
+      name: "مؤمن أيمن",
+      whatsapp: "201007778660", // ضع رقم واتسابك بالصيغة الدولية بدون + أو مسافات
+      vodafoneCash: "01007778660", // ضع رقم محفظة فودافون كاش مصر
+      currency: "د.أ",
+      defaultMsg: "مرحباً مؤمن، أنا طالب جامعة في عمّان وحابب أستفسر عن فيديو مشروع التخرج بالـ AI 🎬",
+    };
+    const vfFmt = CONFIG.vodafoneCash.replace(/^(\d{4})(\d{3})(\d{4})$/, "$1 $2 $3");
+    const vfNumEl = document.getElementById("vfNumber");
+    if (vfNumEl) vfNumEl.textContent = vfFmt;
+    const vfCopyBtn = document.getElementById("vfCopyBtn");
+    if (vfCopyBtn) vfCopyBtn.onclick = () => {
+      navigator.clipboard.writeText(CONFIG.vodafoneCash).then(() => {
+        const t = document.getElementById("vfToast");
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2200);
+      });
+    };
+
+    function waLink(text) {
+      return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
+    }
+
+    // Wire static WhatsApp buttons
+    document.getElementById("brandName").textContent = CONFIG.name;
+    document.getElementById("heroName").textContent = CONFIG.name;
+    document.getElementById("footerName").textContent = CONFIG.name;
+    ["navWa","heroWa","cardWa","aboutWa","finalWa","floatWa"].forEach(id => {
+      document.getElementById(id).href = waLink(CONFIG.defaultMsg);
+    });
+    document.querySelectorAll(".pkg-wa").forEach(btn => {
+      btn.href = waLink(`مرحباً مؤمن، أنا طالب في عمّان وبدي أحجز: ${btn.dataset.pkg}. ممكن التفاصيل وموعد التسليم؟`);
+      btn.target = "_blank";
+    });
+    document.querySelectorAll(".course-wa").forEach(btn => {
+      btn.href = waLink(`مرحباً مؤمن، بدي أستفسر عن تفاصيل وسعر وموعد: ${btn.dataset.course} 🎓`);
+      btn.target = "_blank";
+    });
+
+    // Before/After Slider
+    const range = document.getElementById("compareRange");
+    const box = document.getElementById("compareBox");
+    range.addEventListener("input", () => {
+      box.style.setProperty("--split", `${range.value}%`);
+    });
+
+    // Major Selector Data
+    const MAJORS = [
+      {
+        id: "arch",
+        label: "🏗️ عمارة وتصميم داخلي",
+        title: "حوّل المخططات والرندر لفيلم معماري يخطف الأنفاس",
+        desc: "لجنة العمارة بتشوف عشرات اللوحات والـ Walkthroughs الجامدة. بنركّب لك فيلم وثائقي يحكي فلسفة التصميم والموقع + مشاهد حياة حقيقية بالـ AI جوه مشروعك + تصحيح ألوان وموسيقى درامية تخلي الدكاترة يتخيلوا المبنى قدامهم.",
+        bullets: [
+          "سرد قصة الموقع والمشكلة المعمارية في أول 45 ثانية",
+          "إحياء الرندرات الثابتة بحركة سينمائية وناس وإضاءة بالـ AI",
+          "موشن جرافيك خفيف لتحليل الرياح والشمس والمخططات"
+        ],
+        runtime: "3 – 5 دقائق (4K)",
+        bestPkg: "الباقة الوثائقية بالـ AI (95 د.أ)",
+        delivery: "72 ساعة"
+      },
+      {
+        id: "media",
+        label: "🎥 إعلام وصحافة وفيلم",
+        title: "فيلم وثائقي بمستوى القنوات العالمية والمنصات",
+        desc: "لما يكون تخصصك إعلام، الفيديو نفسه هو مشروعك وعلامتك! بنساعدك بالمونتاج الإبداعي، بناء الإيقاع السردي، إعادة تمثيل اللقطات الأرشيفية الناقصة بالـ AI، وهندسة صوت ومكساج يعطي شغلك طابع الجزيرة الوثائقية وNetflix.",
+        bullets: [
+          "بناء إيقاع وثائقي (Pacing) يضمن عدم ملل اللجنة",
+          "توليد مشاهد أرشيفية أو تمثيلية بالـ AI تسد أي نقص بالتصوير",
+          "Color Grading احترافي + تنقية صوت + ترجمة احترافية (Subtitles)"
+        ],
+        runtime: "4 – 8 دقائق (4K)",
+        bestPkg: "الفيلم المتكامل (165 د.أ)",
+        delivery: "3 – 5 أيام"
+      },
+      {
+        id: "graphic",
+        label: "🎨 جرافيك ووسائط متعددة",
+        title: "أعرض حملتك وهويتك البصرية بحياة وحركة سينمائية",
+        desc: "لا تعرض اللوجو والموكابس بصمت على سلايدات! بنبني لك Showreel وحملة إطلاق وثائقية تشرح الفكرة، الهوية، وتأثيرها المجتمعي بأسلوب موشن جرافيك وAI يخلّي الفيديو أول قطعة في بورتفوليوك بعد التخرج.",
+        bullets: [
+          "تحريك الشعار والهوية البصرية بأسلوب عصري جذاب",
+          "توليد إعلانات تصورية بالـ AI للمنتج أو الحملة",
+          "ريلز عمودي جاهز للنشر على Behance / Instagram / LinkedIn"
+        ],
+        runtime: "2 – 4 دقائق + ريلز",
+        bestPkg: "الباقة الوثائقية بالـ AI (95 د.أ)",
+        delivery: "72 ساعة"
+      },
+      {
+        id: "tech",
+        label: "💻 هندسة وIT وAI",
+        title: "اشرح الكود والمشروع المعقد بلغة يفهمها كل دكتور",
+        desc: "أغلب طلاب الـ IT والهندسة بيظلموا مشاريعهم بشرح طويل ومعقد. إحنا بنعملك فيديو ديمو وثائقي يربط المشكلة الواقعية بالحل التقني (تطبيق، روبوت، AI Model) مع مؤثرات بصرية وموشن جرافيك توضّح الأرقام والنتائج بلحظات.",
+        bullets: [
+          "تسريع ودمج لقطات التطبيق أو النموذج العملي بشكل أنيق",
+          "تحويل البيانات والـ Architecture لموشن جرافيك بسيط ومبهر",
+          "مشاهد AI تخيلية توضّح مستقبل المشروع وتطبيقه بالسوق"
+        ],
+        runtime: "2 – 4 دقائق (4K)",
+        bestPkg: "العرض السريع أو الوثائقية (45–95 د.أ)",
+        delivery: "48 – 72 ساعة"
+      },
+      {
+        id: "other",
+        label: "🩺 طب وصيدلة وإنسانيات",
+        title: "لخّص بحثك الميداني وتوصياتك في قصة مؤثرة",
+        desc: "سواء كان مشروعك حملة توعوية صحية، دراسة مجتمعية، أو مشروع تخرج ريادي — بنحوّل الاستبيانات والإحصائيات لفيديو وثائقي إنساني يظهر جهدك الحقيقي ويخلي عرضك مختلف عن باقي الدفعة.",
+        bullets: [
+          "إنفوجرافيك متحرك لعرض نسب الاستبيانات والنتائج",
+          "تعليق صوتي واضح ونبيل يناسب الرسالة الأكاديمية",
+          "نسخة جاهزة للنشر كحملة توعوية باسمك واسم جامعتك"
+        ],
+        runtime: "2 – 4 دقائق",
+        bestPkg: "باقة العرض السريع (45 د.أ)",
+        delivery: "72 ساعة"
+      }
+    ];
+
+    const majorTabs = document.getElementById("majorTabs");
+    const majorPanel = document.getElementById("majorPanel");
+
+    function renderMajor(id) {
+      const m = MAJORS.find(x => x.id === id);
+      majorTabs.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+      majorPanel.innerHTML = `
+        <div>
+          <h3>${m.title}</h3>
+          <p>${m.desc}</p>
+          <ul class="check-list">
+            ${m.bullets.map(b => `<li>${b}</li>`).join("")}
+          </ul>
+          <a href="${waLink(`مرحباً مؤمن، تخصصي (${m.label}) وبدي أعمل فيديو مشروع تخرج بأسلوب وثائقي مع AI. ممكن تحكيلي التفاصيل؟`)}" target="_blank" class="btn btn-gold">
+            اطلب خطة مخصصة لتخصص ${m.label}
+          </a>
+        </div>
+        <div class="major-meta">
+          <div class="meta-row"><span>المدة المثالية</span><strong>${m.runtime}</strong></div>
+          <div class="meta-row"><span>الباقة الأنسب</span><strong style="color:var(--gold-bright)">${m.bestPkg}</strong></div>
+          <div class="meta-row"><span>مدة التنفيذ</span><strong>${m.delivery}</strong></div>
+          <div class="meta-row"><span>جودة التسليم</span><strong class="mono">4K / 1080p MP4</strong></div>
+        </div>
+      `;
+    }
+
+    MAJORS.forEach(m => {
+      const btn = document.createElement("button");
+      btn.className = "tab-btn";
+      btn.dataset.id = m.id;
+      btn.textContent = m.label;
+      btn.onclick = () => renderMajor(m.id);
+      majorTabs.appendChild(btn);
+    });
+    renderMajor("arch");
+
+    // Showcase Cases (Real videos embedded + Amman concept frames)
+    const CASES = [
+      {
+        cat: "tech",
+        isReal: true,
+        portrait: true,
+        dur: "0:18 • 9:16",
+        catLabel: "▶ فيديو حقيقي",
+        img: "assets/videos/poster_top_laser.jpg",
+        video: "assets/videos/top_laser_ai.mp4",
+        title: "Top Laser CNC — إعلان سينمائي بالـ AI وVFX",
+        desc: "تنفيذ كامل يجمع مشاهد مولّدة بالذكاء الاصطناعي (هليكوبتر + ماكينة CNC + أجواء ليلية وألعاب نارية) مع مونتاج سينمائي ومؤثرات صوتية — مثالي لعرض مشاريع الهندسة والصناعة والابتكار.",
+        tags: ["عمل حقيقي", "AI VFX", "Sound Design"]
+      },
+      {
+        cat: "media",
+        isReal: true,
+        portrait: false,
+        dur: "0:47 • 16:9",
+        catLabel: "▶ فيديو حقيقي",
+        img: "assets/videos/poster_story_time.jpg",
+        video: "assets/videos/story_time_doc.mp4",
+        title: "Story Time — مونتاج تعليمي وتوثيقي متكامل",
+        desc: "بناء مقدمة بصرية مخصصة + تقسيم شاشة (Split-Screen) وإيقاع مونتاج سلس يجمع اللقطات الميدانية مع الهوية البصرية — مناسب لمشاريع الإعلام والتربية والحملات التوعوية.",
+        tags: ["عمل حقيقي", "Documentary", "Motion Layout"]
+      },
+      {
+        cat: "arch",
+        isReal: true,
+        portrait: true,
+        dur: "0:05 • 9:16",
+        catLabel: "▶ فيديو حقيقي",
+        img: "assets/videos/poster_faisal_honey.jpg",
+        video: "assets/videos/faisal_honey_ai.mp4",
+        title: "مناحل فيصل — موشن جرافيك وتصميم منتج بالـ AI",
+        desc: "تصميم إعلان فاخر قصير للريلز والتسويق يبرز جودة المنتج بالذكاء الاصطناعي والخطوط العربية الفخمة — مثالي لطلبة التصميم الجرافيكي والوسائط المتعددة.",
+        tags: ["عمل حقيقي", "AI Product", "Graphic Design"]
+      },
+      {
+        cat: "arch",
+        isReal: false,
+        catLabel: "تصوّر إخراجي",
+        img: "assets/case_arch.jpg",
+        video: "",
+        title: "مركز ثقافي معاصر — عمّان",
+        desc: "تصوّر لتحويل صور الرندر والمخططات إلى فيلم وثائقي معماري بأجواء الغروب الأردني، مع تحريك الكاميرا وإضافة عمق بصري ومؤثرات صوتية بيئية بالـ AI.",
+        tags: ["AI Motion", "Color Grading", "Sound Design"]
+      },
+      {
+        cat: "media",
+        isReal: false,
+        catLabel: "تصوّر إخراجي",
+        img: "assets/case_doc.jpg",
+        video: "",
+        title: "ذاكرة الحرف في وسط البلد",
+        desc: "أسلوب فيلم وثائقي سينمائي (A24 / Netflix) يعالج الإضاءة واللون على طراز 35mm مع إيقاع سردي مشوّق ولقطات AI أرشيفية لسد الفراغات البصرية.",
+        tags: ["Documentary", "35mm Grade", "Voice Over"]
+      },
+      {
+        cat: "tech",
+        isReal: false,
+        catLabel: "تصوّر إخراجي",
+        img: "assets/case_ai_vfx.jpg",
+        video: "",
+        title: "عرض نموذج روبوتيكس وذكاء اصطناعي",
+        desc: "دمج لقطات المختبر الحقيقية مع هولوغرامات بيانات مولّدة بالـ AI وموشن جرافيك واضح يشرح فكرة الابتكار للجنة التحكيم خلال 3 دقائق فقط.",
+        tags: ["VFX & HUD", "AI Visualization", "Motion Graphics"]
+      }
+    ];
+
+    const grid = document.getElementById("showcaseGrid");
+    function renderCases(filter) {
+      const items = filter === "all"
+        ? CASES
+        : filter === "real"
+          ? CASES.filter(c => c.isReal)
+          : CASES.filter(c => c.cat === filter);
+      grid.innerHTML = items.map(c => `
+        <article class="case-card reveal visible" data-idx="${CASES.indexOf(c)}">
+          <div class="case-media">
+            <img src="${c.img}" alt="${c.title}" class="${c.portrait ? "portrait" : ""}" />
+            <span class="case-cat ${c.isReal ? "real-vid" : ""}">${c.catLabel}</span>
+            ${c.dur ? `<span class="case-dur">${c.dur}</span>` : ""}
+            <div class="case-play ${c.isReal ? "always" : ""}"><div class="play-circle">${c.isReal ? "▶" : "🔍"}</div></div>
+          </div>
+          <div class="case-body">
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+            <div class="case-tags">${c.tags.map(t => `<span class="chip">${t}</span>`).join("")}</div>
+          </div>
+        </article>
+      `).join("");
+      grid.querySelectorAll(".case-card").forEach(el => {
+        el.onclick = () => openModal(CASES[+el.dataset.idx]);
+      });
+    }
+    renderCases("all");
+
+    document.querySelectorAll("#caseFilters button").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#caseFilters button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCases(btn.dataset.filter);
+      };
+    });
+
+    // Modal
+    const modal = document.getElementById("caseModal");
+    function openModal(c) {
+      document.getElementById("modalTitle").textContent = c.title;
+      document.getElementById("modalDesc").textContent = c.desc;
+      document.getElementById("modalTags").innerHTML = c.tags.map(t => `<span class="chip">${t}</span>`).join("");
+      document.getElementById("modalMedia").innerHTML = c.driveId
+        ? `<iframe src="https://drive.google.com/file/d/${c.driveId}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`
+        : c.video
+          ? `<video src="${c.video}" poster="${c.img}" controls autoplay playsinline preload="metadata"></video>`
+          : `<img src="${c.img}" alt="${c.title}" />`;
+      document.getElementById("modalWa").href = waLink(`مرحباً مؤمن، شفت عمل "${c.title}" وعجبني الأسلوب جداً! بدي نعمل مثله لمشروع تخرجي.`);
+      modal.classList.add("open");
+    }
+
+    // Full Google Drive Portfolio Library (45 verified files from user's Drive)
+    const DRIVE_ROOT = "https://drive.google.com/drive/folders/1BUfkXQwfQb8GrvnY8XGPbpHw6Jvu4bLC?usp=sharing";
+    const DRIVE_CATS = {
+      all:  { label: "الكل", cls: "" },
+      ads:  { label: "إعلانات وبراندات", cls: "" },
+      anim: { label: "أنيميشن AI", cls: "anim" },
+      corp: { label: "شركات وهندسة", cls: "corp" },
+      isl:  { label: "أكاديميات وإسلاميات", cls: "isl" },
+      song: { label: "أغاني", cls: "song" }
+    };
+    const DRIVE_VIDEOS = [
+      // الاعلانات (14)
+      { cat: "ads", title: "IN DRIVE Ramadan", size: "98.7 MB", id: "10-ll0AIjjXUL20X6vMem1tXjj1j8BJnb" },
+      { cat: "ads", title: "In DRIVE", size: "181.9 MB", id: "1s4DjgpYyKis4RQSAOkZvy3JNXQL1BeRs" },
+      { cat: "ads", title: "Abaya Hoor", size: "172.2 MB", id: "1PG7wgOPjCvcyqfidvFsmx7OskRQzjkPo" },
+      { cat: "ads", title: "EleganceDryclean 1983", size: "85.2 MB", id: "1kj2aYiqD-_jj6ZARL889-XCXrFTpIhP1" },
+      { cat: "ads", title: "الأكاديمية السعودية الأمريكية", size: "110.3 MB", id: "197c04o3Vv7mGOcCqJ13_56mMEgQHt37z" },
+      { cat: "ads", title: "Khalid school", size: "94.2 MB", id: "1B6oSFWiQsJZqAU6PlA7WAjrOXvdSt0sh" },
+      { cat: "ads", title: "AL-RADWA TRADING CO", size: "137 MB", id: "1dij77l5o2GN7KiMyojBH9vtzL82kPj7Z" },
+      { cat: "ads", title: "cafm way", size: "68.3 MB", id: "1YV6iLqchcO1QNlgl8X7pGNDiooar-KeQ" },
+      { cat: "ads", title: "النجيلة الصناعية", size: "101.6 MB", id: "1R7i3VPy9nuhrV9NXmI2H1OSwCi5RFbQ1" },
+      { cat: "ads", title: "الصابونة", size: "115.4 MB", id: "1BbIEATUDGb4lCetgYqZ-i8oQPa8G55Ol" },
+      { cat: "ads", title: "الفارمي", size: "52.5 MB", id: "1_-YXb80aqm4LPZwmg0oSgpwX713RInhB" },
+      { cat: "ads", title: "المنتج", size: "48.7 MB", id: "1r77raJq8dPVeZ6pW-esbg8jrdAqkJ_E3" },
+      { cat: "ads", title: "الكريم", size: "42.9 MB", id: "1kPYT2Lyw5RpP7LQDwEO3q3OYzezHff-q" },
+      { cat: "ads", title: "الحواجب", size: "40.8 MB", id: "1i1SEQ-OPB0Sg-y-sEvdg3Vxlyv21K07a" },
+      // الشركات والهندسة (13)
+      { cat: "corp", title: "EDGEDesign — معماري وتصميم", size: "77.1 MB", id: "1_TRYgHRS4khs0Xa6WT61W_9kdWbnFFRf" },
+      { cat: "corp", title: "Galaxy Pharma — طبي وصيدلة", size: "33.6 MB", id: "12qrH6B7cznzRmhkPlFl1D2qUDzXwUUeL" },
+      { cat: "corp", title: "KEVANO Seamless", size: "101.9 MB", id: "1oxUnP15Pm6O72_RU03TGV-Pv7SdmkI5-" },
+      { cat: "corp", title: "Souq CNC — هندسة وصناعة", size: "55.9 MB", id: "1tfbqb3n85KDuC66KLWX7Jmp41WqTbj97" },
+      { cat: "corp", title: "كافية روقان", size: "105.3 MB", id: "1lF0XswYTG-slwP4wyec7SCVkFw_vAa5u" },
+      { cat: "corp", title: "second ad horus", size: "198.1 MB", id: "17gdWLUSVQ9DKhJZnKneO_YKvnNDu1E3M" },
+      { cat: "corp", title: "التسليمات مجمعة", size: "152.9 MB", id: "1Roaj_Er1LV37w-Mcxcuj_x8RcprT55Q3" },
+      { cat: "corp", title: "فوانيس رمضان السعودية", size: "103.9 MB", id: "1k1TFRqrb0u_vRIEiQ53Aum8-v1usIk2c" },
+      { cat: "corp", title: "الإمارات", size: "103.4 MB", id: "1cqvMxdENzhBhJrMRp4krz9A14goKwnGV" },
+      { cat: "corp", title: "فرع الإمارات", size: "93.4 MB", id: "1zrdglBkK-37WuEHpwe0m9eU_A3rXfHln" },
+      { cat: "corp", title: "فرع الرياض", size: "92.5 MB", id: "1ok2Srn9Uhd4JYufatvW8SQ_GcU9zk3IF" },
+      { cat: "corp", title: "الماكينة راوتر سي ان سي الخصم", size: "43.8 MB", id: "1SWTEzvduzfkkC2516sL2Hhhk2AU0Ob10" },
+      { cat: "corp", title: "ماكينة الليزر البايظة", size: "36.9 MB", id: "1nVKo1JNn1C-4Qt44Q61hJiDZ5HDRSDFq" },
+      // الانيميشن (14)
+      { cat: "anim", title: "Critical Home Care", size: "204.3 MB", id: "1lrpf-lS_nXFtuW1OCY68cdnN4kLX46kX" },
+      { cat: "anim", title: "Metropolitan", size: "173.1 MB", id: "1nSCp1MCbyIQotYima-F9cfw856dqs9Mf" },
+      { cat: "anim", title: "Enablix", size: "164.4 MB", id: "1CTFaKcX8L-cAWgngY1sSSv9k4V5m9A9N" },
+      { cat: "anim", title: "النيل للتجارة الدولية", size: "140.3 MB", id: "16CxFMTUzn5do5dkQaQiss0VGwUhixDXD" },
+      { cat: "anim", title: "Kill your insects", size: "140 MB", id: "1Ba0uIBuoQrK8-npTSFGBWgC-JixngXdg" },
+      { cat: "anim", title: "HZPC", size: "108.8 MB", id: "1k8rbLP7XXJQMkpAltfJ4ht4iSxPTrywP" },
+      { cat: "anim", title: "Smart Balance 8", size: "117.6 MB", id: "1xw9iLyCwgA3ywFFscNjjEWjb784TXswy" },
+      { cat: "anim", title: "Smart Balance 7", size: "108.2 MB", id: "1mJUK6FmEXsD9WwUyoRdjhrhbBFWtJnh_" },
+      { cat: "anim", title: "النيل للتجارة الدولية 2", size: "90.2 MB", id: "1eVZ2giFK5TR5eJ37dXRrPA8MibBaeTVc" },
+      { cat: "anim", title: "Metropolitan 4", size: "81.8 MB", id: "1Izzy8SiRoY6vbPr4k-5tms7SGg_cR_hY" },
+      { cat: "anim", title: "Metropolitan 2", size: "79.5 MB", id: "14kXOQKQOqikX1acgtgOgPIe2EZfoDAZH" },
+      { cat: "anim", title: "Smart Balance", size: "72.9 MB", id: "1P7iW8yCfSa36PmJ002sWGBTGDb7uM1HQ" },
+      { cat: "anim", title: "Metropolitan 3", size: "68.7 MB", id: "1i2oGDEe2rzWaoVAXcG7FAYePmLEHSCqP" },
+      { cat: "anim", title: "Smart Balance 9", size: "36.3 MB", id: "1gBXLu6hF2PouD5982h0jD-pBTWi5XfUG" },
+      // الاسلاميات والاكاديميات (3)
+      { cat: "isl", title: "أكاديمية الحسنى", size: "141.7 MB", id: "14QrK3oQUYvO5qK0_6TW0iW5IDjaxWxWf" },
+      { cat: "isl", title: "أكاديمية روضة الإيمان", size: "121.4 MB", id: "16xK2WKpXpUIozYABFmVjEHgeMGp3owyI" },
+      { cat: "isl", title: "أكاديمية اليقين للقرآن الكريم", size: "111.7 MB", id: "1kHKQp4Qck2TqKK0sTNNKZpkpRP34QANc" },
+      // الاغاني (1)
+      { cat: "song", title: "الأكاديمية السعودية الأمريكية — الأغنية", size: "144 MB", id: "1TH6IrqPg-db_W5yhMHXyUhGiuW-bSXtr" }
+    ];
+
+    let driveFilter = "all";
+    let driveExpanded = false;
+    const driveFiltersEl = document.getElementById("driveFilters");
+    const driveGridEl = document.getElementById("driveGrid");
+    const driveMoreBtn = document.getElementById("driveToggleMore");
+
+    Object.entries(DRIVE_CATS).forEach(([k, info]) => {
+      const count = k === "all" ? DRIVE_VIDEOS.length : DRIVE_VIDEOS.filter(v => v.cat === k).length;
+      const b = document.createElement("button");
+      b.className = `tab-btn ${k === "all" ? "active" : ""}`;
+      b.style.padding = "8px 14px";
+      b.style.fontSize = "0.83rem";
+      b.dataset.cat = k;
+      b.textContent = `${info.label} (${count})`;
+      b.onclick = () => {
+        driveFilter = k;
+        driveExpanded = false;
+        driveFiltersEl.querySelectorAll("button").forEach(x => x.classList.toggle("active", x.dataset.cat === k));
+        renderDrive();
+      };
+      driveFiltersEl.appendChild(b);
+    });
+
+    function renderDrive() {
+      const filtered = driveFilter === "all" ? DRIVE_VIDEOS : DRIVE_VIDEOS.filter(v => v.cat === driveFilter);
+      const shown = driveExpanded ? filtered : filtered.slice(0, 12);
+      driveGridEl.innerHTML = shown.map(v => {
+        const meta = DRIVE_CATS[v.cat];
+        const idx = DRIVE_VIDEOS.indexOf(v);
+        return `
+          <article class="drive-card">
+            <div class="drive-top">
+              <span class="drive-cat ${meta.cls}">${meta.label}</span>
+              <span class="drive-size">${v.size}</span>
+            </div>
+            <div class="drive-title">${v.title}</div>
+            <div class="drive-actions">
+              <button class="btn btn-gold btn-sm play-drive" data-idx="${idx}">▶ تشغيل</button>
+              <a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/${v.id}/view" target="_blank" rel="noopener">↗ Drive</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+      driveGridEl.querySelectorAll(".play-drive").forEach(btn => {
+        btn.onclick = () => {
+          const v = DRIVE_VIDEOS[+btn.dataset.idx];
+          openModal({
+            driveId: v.id,
+            title: v.title,
+            desc: `فيديو حقيقي من مكتبة أعمال مؤمن أيمن (${DRIVE_CATS[v.cat].label} • ${v.size}). لو لم يظهر المشغّل بسبب إعدادات المتصفح أو خصوصية الرابط، اضغط فتح في Google Drive من الكارت.`,
+            tags: ["عمل حقيقي", DRIVE_CATS[v.cat].label, v.size]
+          });
+        };
+      });
+      if (filtered.length > 12) {
+        driveMoreBtn.style.display = "inline-flex";
+        driveMoreBtn.textContent = driveExpanded
+          ? "عرض أول 12 فقط"
+          : `عرض كل الفيديوهات (${filtered.length})`;
+      } else {
+        driveMoreBtn.style.display = "none";
+      }
+    }
+    driveMoreBtn.onclick = () => { driveExpanded = !driveExpanded; renderDrive(); };
+    renderDrive();
+
+    document.getElementById("modalClose").onclick = () => {
+      modal.classList.remove("open");
+      document.getElementById("modalMedia").innerHTML = "";
+    };
+    modal.onclick = e => { if (e.target === modal) document.getElementById("modalClose").click(); };
+
+    // Split-Cost Calculator
+    let calcPrice = 95, calcName = "الوثائقية بالـ AI", groupCount = 4;
+    const groupRange = document.getElementById("groupRange");
+    function updateCalc() {
+      const per = Math.ceil(calcPrice / groupCount);
+      const label = groupCount === 1 ? "طالب واحد" : groupCount === 2 ? "طالبين" : `${groupCount} طلاب`;
+      document.getElementById("groupCountLabel").textContent = label;
+      document.getElementById("perStudent").textContent = `${per} ${CONFIG.currency}`;
+      document.getElementById("calcSummary").textContent = `باقة ${calcName} — إجمالي ${calcPrice} ${CONFIG.currency} ÷ ${label}`;
+      document.getElementById("calcWa").href = waLink(`مرحباً مؤمن، إحنا جروب (${label}) وبدنا نحجز باقة "${calcName}" (${calcPrice} ${CONFIG.currency} — يعني ${per} ${CONFIG.currency} للطالب). ممكن نحكي؟`);
+    }
+    document.querySelectorAll("#calcPkgs .pkg-pill").forEach(p => {
+      p.onclick = () => {
+        document.querySelectorAll("#calcPkgs .pkg-pill").forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+        calcPrice = +p.dataset.price;
+        calcName = p.dataset.name;
+        updateCalc();
+      };
+    });
+    groupRange.oninput = () => { groupCount = +groupRange.value; updateCalc(); };
+    updateCalc();
+
+    // FAQ
+    const FAQS = [
+      {
+        q: "كيف أضمن حقي وشغلي وطريقة الدفع؟",
+        a: "الدفع الرئيسي عبر محفظة فودافون كاش — مصر (مع إمكانية التنسيق من الأردن عبر واتساب). ولضمان حقك 100%: بتدفع عربون 50% فقط للبدء، وبنبعتلك مسودة كاملة بعلامة مائية، وما بتدفع الـ 50% التانية غير لما تعتمد الفيديو النهائي وتستلمه بدقة 4K صافية."
+      },
+      {
+        q: "شو بتحتاج مني حتى تبدأ فوراً؟",
+        a: "أشياء بسيطة جداً: ملخص فكرة المشروع أو ملف الـ PDF/PowerPoint، أي صور أو فيديوهات صورتوها (حتى لو بالموبايل!)، وموعد المناقشة. وإذا ما عندك تصوير كافي، إحنا بنولّد المشاهد الناقصة بالذكاء الاصطناعي."
+      },
+      {
+        q: "أنا مناقشتي بعد 48 ساعة، بتلحّق؟",
+        a: "أه بنلحّق! في خيار تسليم طوارئ خلال 24–48 ساعة (حسب حجم المشروع وتوفر الأماكن بالأسبوع). ابعتلي موعد مناقشتك فوراً على واتساب وبأكدلك بنفس اللحظة."
+      },
+      {
+        q: "الدكاترة ممكن يعترضوا على استخدام الـ AI؟",
+        a: "أبداً — بالعكس! إحنا ما بنزيّف نتائج بحثك، إحنا بنستخدم الـ AI كأداة إخراج بصري مساعدة (لتمثيل الفكرة المستقبلية، إحياء الأرشيف، أو تحسين الجودة البصرية والصوتية)، وده اللي بتدور عليه اللجان العصرية في عمّان."
+      },
+      {
+        q: "شو بصير لو الدكتور طلب تعديل قبل المناقشة بيوم؟",
+        a: "في الباقة الوثائقية وباقة الفيلم المتكامل، التعديلات مفتوحة لحد يوم المناقشة مجاناً طالما بنفس سياق الفكرة — ما بنسيبك غير وأنت داخل القاعة ومطمن."
+      }
+    ];
+    const faqList = document.getElementById("faqList");
+    faqList.innerHTML = FAQS.map((f, i) => `
+      <div class="faq-item ${i === 0 ? "open" : ""}">
+        <button class="faq-q"><span>${f.q}</span><span class="plus">+</span></button>
+        <div class="faq-a" style="${i === 0 ? "max-height:240px" : ""}">
+          <div class="faq-a-inner">${f.a}</div>
+        </div>
+      </div>
+    `).join("");
+    faqList.querySelectorAll(".faq-q").forEach(btn => {
+      btn.onclick = () => {
+        const item = btn.parentElement;
+        const ans = item.querySelector(".faq-a");
+        const isOpen = item.classList.contains("open");
+        faqList.querySelectorAll(".faq-item").forEach(x => {
+          x.classList.remove("open");
+          x.querySelector(".faq-a").style.maxHeight = null;
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          ans.style.maxHeight = ans.scrollHeight + "px";
+        }
+      };
+    });
+
+    // Scroll reveal observer
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
