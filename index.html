@@ -1040,6 +1040,35 @@
       margin-bottom: 18px;
     }
     .course-card .check-list { flex: 1; margin-bottom: 22px; }
+    .course-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(232,174,84,0.08);
+      border: 1px solid rgba(232,174,84,0.28);
+      margin-bottom: 14px;
+    }
+    .course-price strong {
+      font-family: var(--font-head);
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1;
+      direction: ltr;
+    }
+    .course-price span {
+      font-size: 0.78rem;
+      color: #d6d2cb;
+      font-weight: 700;
+    }
+    .course-card.featured .course-price {
+      background: rgba(73,194,184,0.12);
+      border-color: rgba(73,194,184,0.42);
+    }
+    .course-card.featured .course-price strong { color: #7ef0e4; }
     .course-meta {
       font-size: 0.8rem;
       color: #d6d2cb;
@@ -1896,11 +1925,12 @@
             <li>هندسة الصوت، التنقية، المؤثرات الصوتية (SFX) والمزيكا</li>
             <li>الترانزيشنز النظيفة، النصوص الاحترافية، وتصدير 4K بأفضل جودة</li>
           </ul>
+          <div class="course-price"><strong>$39</strong><span>950 ج.م • 149 ر.س</span></div>
           <div class="course-meta">
             <span>🎓 عملي 100% + مشاريع</span>
             <span>💻 أونلاين مباشر</span>
           </div>
-          <a href="#" class="btn btn-ghost course-wa" data-course="كورس المونتاج ببرنامج Adobe Premiere Pro">احجز أو اسأل عن التفاصيل</a>
+          <a href="#" class="btn btn-ghost course-wa" data-course="كورس المونتاج ببرنامج Adobe Premiere Pro ($39)">احجز أو اسأل عن التفاصيل</a>
         </article>
 
         <!-- Course 2: AI × Editing Hybrid (Featured) -->
@@ -1916,11 +1946,12 @@
             <li>تحريك الصور الثابتة واللقطات المعمارية والمنتجات بحركة كاميرا واقعية</li>
             <li>التعليق الصوتي بالـ AI + المؤثرات البصرية + تسريع شغلك 5 أضعاف</li>
           </ul>
+          <div class="course-price"><strong>$69</strong><span>1,750 ج.م • 249 ر.س</span></div>
           <div class="course-meta">
             <span>🚀 جاهز للفريلانس والمشاريع</span>
             <span>👥 فردي / جروبات</span>
           </div>
-          <a href="#" class="btn btn-gold course-wa" data-course="كورس دمج الذكاء الاصطناعي (AI) مع المونتاج">احجز مكانك في الكورس الآن</a>
+          <a href="#" class="btn btn-gold course-wa" data-course="كورس دمج الذكاء الاصطناعي (AI) مع المونتاج ($69)">احجز مكانك في الكورس الآن</a>
         </article>
 
         <!-- Course 3: AI Course -->
@@ -1935,11 +1966,12 @@
             <li>توليد فيديوهات ومشاهد أنيميشن وإعلانات كاملة بالـ AI</li>
             <li>استخدام الـ AI في مشاريع التخرج، التسويق، وبناء دخل إضافي</li>
           </ul>
+          <div class="course-price"><strong>$49</strong><span>1,200 ج.م • 179 ر.س</span></div>
           <div class="course-meta">
             <span>🎯 مناسب لكل التخصصات</span>
             <span>💻 أونلاين مباشر</span>
           </div>
-          <a href="#" class="btn btn-ghost course-wa" data-course="كورس الذكاء الاصطناعي (AI) الشامل">احجز أو اسأل عن التفاصيل</a>
+          <a href="#" class="btn btn-ghost course-wa" data-course="كورس الذكاء الاصطناعي (AI) الشامل ($49)">احجز أو اسأل عن التفاصيل</a>
         </article>
       </div>
 
@@ -1948,7 +1980,10 @@
           <h3>🏆 المسار الشامل: بريمير + AI + دمج الـ AI مع المونتاج</h3>
           <p>تعلّم الثلاث كورسات مع بعض بخطة متدرجة وتطبيق على مشروع كامل ليك — مع <strong>خصم خاص لطلبة الجامعات والجروبات!</strong></p>
         </div>
-        <a href="#" class="btn btn-gold course-wa" data-course="باقة الكورسات الشاملة (Adobe Premiere + AI + دمج AI مع المونتاج)">اسأل عن خصم المسار الشامل</a>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="https://momen-ayman-ai.basata.shop" target="_blank" rel="noopener" class="btn btn-ghost">🎓 أكاديميتي على بساطة</a>
+          <a href="#" class="btn btn-gold course-wa" data-course="باقة الكورسات الشاملة (Adobe Premiere + AI + دمج AI مع المونتاج)">اسأل عن خصم المسار الشامل</a>
+        </div>
       </div>
 
     </div>
